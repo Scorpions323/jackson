@@ -14,7 +14,9 @@ public class Ejercicio3Todos {
     private static final String URL = "https://jsonplaceholder.typicode.com/todos";
     private static final String ACCEPT = "Accept";
     private static final String APPLICATION_JSON = "application/json";
+    private static final int ESTADO_OK = 200;
     private static final String FORMATO_SALIDA = "Total de tareas pendientes: %d";
+    private static final String ERROR_ESTADO = "La API respondió con el código HTTP %d";
     private static final String ERROR_IO = "Error de entrada/salida o de red: %s";
     private static final String ERROR_INTERRUPCION = "La petición fue interrumpida: %s";
 
@@ -32,6 +34,12 @@ public class Ejercicio3Todos {
 
         try {
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() != ESTADO_OK) {
+                System.err.println(String.format(ERROR_ESTADO, response.statusCode()));
+                return;
+            }
+
             List<Todo> todos = mapper.readValue(
                     response.body(),
                     new TypeReference<List<Todo>>() {

@@ -15,7 +15,9 @@ public class Ejercicio4Post {
     private static final String BODY = "Este es el contenido de prueba para la petición POST.";
     private static final String CONTENT_TYPE = "Content-Type";
     private static final String APPLICATION_JSON = "application/json";
+    private static final int ESTADO_CREADO = 201;
     private static final String FORMATO_SALIDA = "Post creado con éxito.%nNuevo ID asignado: %d%nTítulo: %s";
+    private static final String ERROR_ESTADO = "La API respondió con el código HTTP %d";
     private static final String ERROR_IO = "Error de entrada/salida o de red: %s";
     private static final String ERROR_INTERRUPCION = "La petición fue interrumpida: %s";
 
@@ -41,6 +43,11 @@ public class Ejercicio4Post {
             HttpResponse<String> response = client.send(
                     request,
                     HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() != ESTADO_CREADO) {
+                System.err.println(String.format(ERROR_ESTADO, response.statusCode()));
+                return;
+            }
 
             Post postCreado = mapper.readValue(response.body(), Post.class);
 
